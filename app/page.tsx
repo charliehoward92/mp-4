@@ -16,7 +16,7 @@ export default function Home() {
     async function fetchCharacters() {
         setError(null);
         try {
-            const res = await fetch("../api/characters");
+            const res = await fetch("/api/characters");
             if (!res.ok) throw new Error("Failed to fetch characters");
             const data = await res.json();
             setCharacters(data);
