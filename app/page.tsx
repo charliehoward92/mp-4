@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 type Character = {
     id: string;
     fullName: string;
+    nickname?: string;
     hogwartsHouse?: string;
     image?: string;
 };
@@ -16,7 +17,7 @@ export default function Home() {
     async function fetchCharacters() {
         setError(null);
         try {
-            const res = await fetch("/api/characters");
+            const res = await fetch("/api/characters"); // Internal API route
             if (!res.ok) throw new Error("Failed to fetch characters");
             const data = await res.json();
             setCharacters(data);
@@ -39,9 +40,9 @@ export default function Home() {
                 {characters.slice(0, 12).map((char) => {
                     const house = char.hogwartsHouse || "No House";
 
-                    // Tailwind background colors for houses
-                    let houseBgColor = "bg-gray-100"; // default
-                    let textColor = "text-gray-800";  // default text
+                    // Tailwind background colors per house
+                    let houseBgColor = "bg-gray-100";
+                    let textColor = "text-gray-800";
 
                     switch (house) {
                         case "Gryffindor":
@@ -68,13 +69,14 @@ export default function Home() {
                             className={`${houseBgColor} border border-gray-300 p-4 w-48 rounded-lg shadow hover:scale-105 transition`}
                         >
                             <h3 className={`font-semibold text-lg ${textColor}`}>{char.fullName}</h3>
+                            {char.nickname && (
+                                <p className={`text-sm italic ${textColor}`}>"{char.nickname}"</p>
+                            )}
                             <img
                                 src={char.image || "https://via.placeholder.com/150"}
                                 alt={char.fullName}
                                 className="w-full h-56 object-cover mb-3 rounded"
                             />
-
-
                             <p className={`text-sm font-medium mt-1 ${textColor}`}>{house}</p>
                         </div>
                     );
